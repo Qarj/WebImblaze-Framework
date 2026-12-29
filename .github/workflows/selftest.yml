@@ -98,6 +98,9 @@ jobs:
       - name: Check WebImblaze version
         run: perl "$GITHUB_WORKSPACE/WebImblaze/wi.pl" --version
 
+      - name: Test the previous day's report link across daylight saving changes
+        run: python3 WebImblaze-Framework/tests/test_previous_day_link.py
+
       - name: Create wif.config
         run: perl "$GITHUB_WORKSPACE/WebImblaze-Framework/wif.pl" --create-config
 
