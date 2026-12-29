@@ -40,6 +40,8 @@ use File::Copy qw(copy), qw(move);
 use File::Path qw(make_path remove_tree);
 use Cwd;
 use Time::HiRes 'time', 'sleep';
+use Time::Piece ();
+use Time::Seconds qw(ONE_DAY);
 use Config::Tiny;
 use XML::Simple;  ## no critic (DiscouragedModules)
 use XML::Twig;
@@ -84,7 +86,9 @@ my ( $yyyy, $mm, $dd, $hour, $minute, $second, $seconds ) =
   get_date(0);
 
 # get date for yesterday - needs to be calculated at script start, not at script end where it is used since it may run past midnight
-my ( $yesterday_yyyy, $yesterday_mm, $yesterday_dd ) = get_date(-86_400);
+# Treat the local start date as UTC for calendar arithmetic, avoiding daylight saving changes.
+my $yesterday = Time::Piece->strptime( "$yyyy-$mm-$dd", '%Y-%m-%d' ) - ONE_DAY;
+my ( $yesterday_yyyy, $yesterday_mm, $yesterday_dd ) = split /-/, $yesterday->ymd;
 my $today_home;
 my $results_content;
 
