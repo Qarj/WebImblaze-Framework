@@ -7,7 +7,6 @@ from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree
 
-
 FRAMEWORK = Path(__file__).resolve().parents[1]
 CANARY = FRAMEWORK / "canary/substeps/view_test_result_xml.test"
 
